@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Tides — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twin Tides</h1>
+        <p>Spot the difference</p>
+      </div>
+    </div>
+    <nav id="level-tabs" aria-label="Levels"></nav>
+    <div class="top-actions">
+      <button id="sound-btn" type="button" title="Toggle sound (M)">Sound on</button>
+      <button id="restart-btn" type="button" title="Restart level (R)">Restart</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card remaining-card">
+      <span class="hud-label">Differences left</span>
+      <strong id="remaining">8</strong>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Found</span>
+      <strong id="found-count">0 / 8</strong>
+      <div id="found-dots" aria-hidden="true"></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Time</span>
+      <strong id="timer">0:00</strong>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <strong id="score">0</strong>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Mistakes</span>
+      <strong id="mistakes">0</strong>
+    </div>
+    <button id="hint-btn" type="button">
+      <span>Hint</span>
+      <small id="hints-left">3 left · H</small>
+    </button>
+  </section>
+
+  <section id="scene-head">
+    <div>
+      <h2 id="level-title">Harbor at Dawn</h2>
+      <p id="level-subtitle">Two pictures, almost twins. Click every place where they disagree.</p>
+    </div>
+    <p id="message" role="status" aria-live="polite">Click either picture when you spot a difference.</p>
+  </section>
+
+  <section id="boards">
+    <figure class="board-wrap" id="wrap-left">
+      <canvas id="board-left" width="560" height="420" aria-label="Left picture"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="board-wrap" id="wrap-right">
+      <canvas id="board-right" width="560" height="420" aria-label="Right picture"></canvas>
+      <figcaption>Twin</figcaption>
+    </figure>
+    <div id="complete" hidden>
+      <div class="complete-card">
+        <p class="complete-kicker">Picture pair solved</p>
+        <h2 id="complete-title">Harbor at Dawn complete</h2>
+        <div id="stars" aria-label="Star rating"></div>
+        <p id="complete-stats"></p>
+        <div class="complete-actions">
+          <button id="again-btn" type="button">Play again</button>
+          <button id="next-btn" type="button">Next picture</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="help">
+    <span><b>Mouse</b> click a difference</span>
+    <span><b>Arrows / WASD</b> move the ring</span>
+    <span><b>Enter</b> guess</span>
+    <span><b>Q / E</b> switch picture</span>
+    <span><b>H</b> hint</span>
+    <span><b>1–4</b> level</span>
+    <span id="best-score"></span>
+  </footer>
+</main>
+<script src="scenes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
